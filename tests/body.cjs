@@ -87,7 +87,7 @@ test('stop preempts motion, blocks new requests during off and allows a later co
   assert.deepEqual(calls[1].args.slice(-2), ['off','all']);
   completeOff();
   assert.equal(await stopped, true);
-  assert.ok(calls.every(call => call.options.env.GAR_SERVO_STOP_FILE === '/run/body.stop'));
+  assert.ok(calls.every(call => call.options.env.EVV_SERVO_STOP_FILE === '/run/body.stop'));
   const later = servo.perform('stand', {from:'lie'});
   const laterRejected = assert.rejects(later, /cancelled/);
   const closing = servo.close();

@@ -29,9 +29,9 @@ async function check(){
   const commands={arecord:await commandAvailable('arecord'),aplay:await commandAvailable('aplay')};
   const found=direction=>Boolean(audio[direction]&&devices.some(card=>card.endpoints.some(endpoint=>endpoint.direction===direction&&endpoint.device===audio[direction])));
   let brokerConfigured=false;
-  if(process.env.GAR_LIVE_BROKER_CONFIG){
+  if(process.env.EVV_LIVE_BROKER_CONFIG){
     const {loadProfile}=require(path.join(process.env.GAR_TOOLS_ROOT,'targets/linux-device/runtime/gemini-live/broker.cjs'));
-    loadProfile(process.env.GAR_LIVE_BROKER_CONFIG);brokerConfigured=true;
+    loadProfile(process.env.EVV_LIVE_BROKER_CONFIG);brokerConfigured=true;
   }
   const report={platform:process.platform,node:process.versions.node,webSocket:typeof WebSocket==='function',audio,devices,commands,keyPresent:Boolean(process.env.GEMINI_API_KEY?.trim()),brokerConfigured,captureDetected:found('capture'),playbackDetected:found('playback')};
   report.ready=report.platform==='linux'&&report.webSocket&&commands.arecord&&commands.aplay&&report.captureDetected&&report.playbackDetected&&(report.keyPresent||brokerConfigured);
@@ -41,9 +41,9 @@ async function main(args=process.argv.slice(2)){
   const selected=options(args),report=await check();
   if(selected.action==='check'){console.log(JSON.stringify(report,null,2));return;}
   if(!report.ready)throw new Error('Live audio is not ready. Run live check and configure audio.csv, ALSA, Node 22+ and GEMINI_API_KEY.');
-  if(selected.body&&!loadEffects(process.env.GAR_EFFECTS_DIR||process.env.GAR_HARDWARE_DIR).servo)throw new Error('Enable servo output in effects.csv before using --body');
-  process.env.GAR_FRIEND_LIVE='1';process.env.GAR_FRIEND_LIVE_BODY=selected.body?'1':'0';process.env.GAR_FRIEND_LIVE_DUPLEX=selected.duplex?'1':'0';
-  if(selected.askPose)process.env.GAR_FRIEND_START_POSE='ask';else if(selected.from)process.env.GAR_FRIEND_START_POSE=selected.from;else delete process.env.GAR_FRIEND_START_POSE;
+  if(selected.body&&!loadEffects(process.env.EVV_EFFECTS_DIR||process.env.GAR_HARDWARE_DIR).servo)throw new Error('Enable servo output in effects.csv before using --body');
+  process.env.EVV_FRIEND_LIVE='1';process.env.EVV_FRIEND_LIVE_BODY=selected.body?'1':'0';process.env.EVV_FRIEND_LIVE_DUPLEX=selected.duplex?'1':'0';
+  if(selected.askPose)process.env.EVV_FRIEND_START_POSE='ask';else if(selected.from)process.env.EVV_FRIEND_START_POSE=selected.from;else delete process.env.EVV_FRIEND_START_POSE;
   console.error('Live audio starts the face app and streams microphone audio to Gemini. Ctrl+C stops audio and body outputs.');
   require('../application/face.cjs');
 }

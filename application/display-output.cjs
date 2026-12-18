@@ -8,7 +8,7 @@ class DisplayOutput {
     this.closed=false;this.busy=false;this.next=null;
     const args=['--spi',wiring.spi,'--chip',wiring.chip,'--dc',String(wiring.dc),'--hz',String(wiring.hz)];
     if(wiring.reset!==undefined)args.push('--reset',String(wiring.reset));
-    this.child=spawn(path.join(process.env.GAR_BIN_DIR||path.join(root,'build'),'device-output'),args,{cwd:root,stdio:['pipe','pipe','pipe']});
+    this.child=spawn(path.join(process.env.EVV_BIN_DIR||path.join(root,'build'),'device-output'),args,{cwd:root,stdio:['pipe','pipe','pipe']});
     let pending='',detail='';
     this.child.stdout.setEncoding('utf8');
     this.child.stdout.on('data',chunk=>{

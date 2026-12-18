@@ -11,7 +11,7 @@ class ServoOutput {
     this.current = null;
     this.stopping = null;
     this.closed = false;
-    this.env = {...process.env, GAR_SERVO_STOP_FILE: config.stopFile};
+    this.env = {...process.env, EVV_SERVO_STOP_FILE: config.stopFile};
   }
 
   args(...command) {

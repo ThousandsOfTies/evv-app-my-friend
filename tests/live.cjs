@@ -40,8 +40,8 @@ test('preflight options require explicit body enablement and initial pose',()=>{
   assert.equal(options(['start']).body,false);assert.equal(options(['start','--duplex']).duplex,true);
   assert.equal(options(['start','--body','--ask-pose']).askPose,true);
   for(const args of [['start','--ask-pose'],['start','--body','--ask-pose','--from','stand']])assert.throws(()=>options(args));
-  assert.deepEqual(bodyOptions({GAR_FRIEND_LIVE_BODY:'1',GAR_FRIEND_START_POSE:'ask'}),{allowBody:true,askPose:true,from:null});
-  assert.throws(()=>bodyOptions({GAR_FRIEND_LIVE_BODY:'1'}));
+  assert.deepEqual(bodyOptions({EVV_FRIEND_LIVE_BODY:'1',EVV_FRIEND_START_POSE:'ask'}),{allowBody:true,askPose:true,from:null});
+  assert.throws(()=>bodyOptions({EVV_FRIEND_LIVE_BODY:'1'}));
   for(const args of [['start','--body'],['start','--from','stand'],['start','--unknown'],['check','--duplex']])assert.throws(()=>options(args));
 });
 

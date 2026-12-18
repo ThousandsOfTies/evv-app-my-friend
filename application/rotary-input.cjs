@@ -11,7 +11,7 @@ class RotaryInput {
     const args=['--chip',wiring.chip,'--clock',String(wiring.clock),'--data',String(wiring.data),'--switch',String(wiring.switch)];
     if(wiring.bias&&wiring.bias!=='as-is')args.push('--bias',wiring.bias);
     if(wiring.debounceUs)args.push('--debounce-us',String(wiring.debounceUs));
-    this.child=spawn(path.join(process.env.GAR_BIN_DIR||path.join(root,'build'),'gar_rotary_input'),args,{cwd:root,stdio:['ignore','pipe','pipe']});
+    this.child=spawn(path.join(process.env.EVV_BIN_DIR||path.join(root,'build'),'gar_rotary_input'),args,{cwd:root,stdio:['ignore','pipe','pipe']});
     let pending='';
     this.child.stdout.setEncoding('utf8');
     this.child.stdout.on('data',chunk=>{

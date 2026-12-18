@@ -76,7 +76,7 @@ struct Devices {
             rst.config.attrs[0].attr.values=1;rst.config.attrs[0].mask=1;
             check(ioctl(chip,GPIO_V2_GET_LINE_IOCTL,&rst)>=0,"request RST line");reset=rst.fd;
             usleep(20000);pinValue(reset,false);usleep(20000);pinValue(reset,true);usleep(150000);
-            gar_gc9a01_initialize(this,[](void* self,uint8_t cmd,const uint8_t* bytes,size_t length){static_cast<Devices*>(self)->command(cmd,bytes,length);return 0;},[](void*,unsigned milliseconds){usleep(milliseconds*1000);});
+            evv_gc9a01_initialize(this,[](void* self,uint8_t cmd,const uint8_t* bytes,size_t length){static_cast<Devices*>(self)->command(cmd,bytes,length);return 0;},[](void*,unsigned milliseconds){usleep(milliseconds*1000);});
         }else{
             // The VM starts in a simulated reset state, without a reset wire.
             uint8_t format=0x55,memory=0;command(0x3a,&format,1);command(0x36,&memory,1);

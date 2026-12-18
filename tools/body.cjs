@@ -33,7 +33,7 @@ async function main(args = process.argv.slice(2)) {
     config = loadEffects(directory).servo;
     if (!config) throw new Error('Enable the servo row in Product effects.csv before hardware motion');
   }
-  const binary = path.join(process.env.GAR_BIN_DIR || path.resolve(__dirname, '../build'), 'gar-servoctl');
+  const binary = path.join(process.env.EVV_BIN_DIR || path.resolve(__dirname, '../build'), 'gar-servoctl');
   const servo = new ServoOutput(config, {binary});
   let interrupted = false;
   const stop = () => { interrupted = true; servo.close().catch(error => { console.error(error.message); process.exitCode = 1; }); };

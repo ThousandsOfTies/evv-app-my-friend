@@ -2,8 +2,8 @@
 
 GarMyFriendの共通アプリです。濃紺の輪郭・白い顔模様・オレンジのくちばしを持つペンギンの顔を幾何図形で描きます。ノブの回転で8つの表情を切り替え、押下でまばたきします。表情の補間とアニメーションはこのアプリが処理します。
 
-実機の会話では、`GAR_LIVE_BROKER_CONFIG` に機器専用の非公開プロフィールを指定すると、共有Cloud Run APIから短期トークンを取得します。Gemini APIキーを実機へ保存する必要はありません。顔のみの会話は切断・期限切れ後に再接続し、身体を有効にした会話は開始姿勢の再確認を必要とします。
-`GAR_LIVE_INITIAL_MUTED=1` でマイク送信を停止して開始し、`GAR_LIVE_PRESS_MUTE=1` でノブ押下による切替ができます。起動・認証情報の配置はProductが担当します。
+実機の会話では、`EVV_LIVE_BROKER_CONFIG` に機器専用の非公開プロフィールを指定すると、共有Cloud Run APIから短期トークンを取得します。Gemini APIキーを実機へ保存する必要はありません。顔のみの会話は切断・期限切れ後に再接続し、身体を有効にした会話は開始姿勢の再確認を必要とします。
+`EVV_LIVE_INITIAL_MUTED=1` でマイク送信を停止して開始し、`EVV_LIVE_PRESS_MUTE=1` でノブ押下による切替ができます。起動・認証情報の配置はProductが担当します。
 
 実機への導入、配線、VirtualBoxとWebPanelの使い方は、機種別Productの
 [EvvMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W)を参照してください。Productがこのリポジトリとevv-toolsのコミットをサブモジュールで固定します。
@@ -34,17 +34,17 @@ Linux GPIO v2とSPIを使用します。VMでも実機でも同じアプリを�
 
 ```sh
 GAR_TOOLS_ROOT="$PWD/repos/tools" \
-GAR_BUILD_DIR="$PWD/build" \
+EVV_BUILD_DIR="$PWD/build" \
 sh repos/app/tools/build-native.sh
 
 GAR_HARDWARE_DIR="$PWD/hardware" \
-GAR_BIN_DIR="$PWD/build" \
+EVV_BIN_DIR="$PWD/build" \
 node repos/app/application/face.cjs
 ```
 
 `GAR_HARDWARE_DIR` はProductの `gpio.csv` と `spi.csv` があるディレクトリーです。
 実機用の番号・電源・配線はProductが管理し、アプリには埋め込みません。
-`GAR_BIN_DIR` を省略した場合は、このアプリの `build/` を使います。
+`EVV_BIN_DIR` を省略した場合は、このアプリの `build/` を使います。
 ARM64向けのコンパイラー選択や自動起動サービスもProductが担当します。
 
 Productの`gpio.csv`には任意の`debounce_us`列を追加できます。
@@ -64,7 +64,7 @@ WebPanelを終了しても、このアプリのGPIO入力とSPI描画は継続�
 
 ## Optional body and Japanese speech
 
-Initialize with `git submodule update --init --recursive`. `dependencies/servo-pet` pins the existing C servo controller; it is not copied into this application. Set `GAR_BUILD_SERVO=1` in the Product build environment to compile `gar-servoctl`. Product CSVs own calibration, I2C assignment and output enablement. Missing `effects.csv` preserves face-only operation. `FriendRuntime` coordinates selected expression text, bounded neutral output and playback-time mouth animation. Open JTalk/dictionary/voice and ALSA are external optional runtime dependencies. `tools/say.cjs` tests speech from the selected Product CSVs.
+Initialize with `git submodule update --init --recursive`. `dependencies/servo-pet` pins the existing C servo controller; it is not copied into this application. Set `EVV_BUILD_SERVO=1` in the Product build environment to compile `gar-servoctl`. Product CSVs own calibration, I2C assignment and output enablement. Missing `effects.csv` preserves face-only operation. `FriendRuntime` coordinates selected expression text, bounded neutral output and playback-time mouth animation. Open JTalk/dictionary/voice and ALSA are external optional runtime dependencies. `tools/say.cjs` tests speech from the selected Product CSVs.
 
 `tools/body.cjs forward|backward|stop|lie|stand` exposes bounded body modes.
 For motion, explicitly supply `--from stand|lie`; the mechanism must actually be
@@ -88,13 +88,13 @@ published, existing files are preserved, and cancellation discards partial data.
 The CLI does not record continuously, recognize speech, upload audio, or actuate
 the body. Its standalone replay/speech is separate from the running face service.
 
-The optional `GAR_FRIEND_CONTROL_SOCKET` enables a private Linux Unix socket for
+The optional `EVV_FRIEND_CONTROL_SOCKET` enables a private Linux Unix socket for
 semantic commands against the running application. `friend-control.cjs` owns
 Gemini-independent tool schemas/instructions and execution: `change_emotion`,
 `move_body`, and `get_friend_state`. Expression candidates come from canonical
 expression data. Body tools require an explicit starting pose and await actual
 native completion; nonblocking manual commands use the same ServoOutput.
-`GAR_EFFECTS_DIR` optionally selects effect configuration separately from GPIO/SPI
+`EVV_EFFECTS_DIR` optionally selects effect configuration separately from GPIO/SPI
 CSV paths. The Product enables this only in its dedicated simulator today.
 Speaking state is renewed by the playback adapter and expires without renewal.
 No API key or audio is accepted by the local command socket. Browser/ALSA audio
@@ -102,7 +102,7 @@ and Gemini connection are replaceable adapters, not a second face renderer.
 
 `tools/live.cjs check|start` adds opt-in physical USB/Gemini conversation. The
 Product injects hardware/tools/binary paths; `face.cjs` starts Live only with
-`GAR_FRIEND_LIVE=1`. `live-session.cjs` coordinates raw ALSA and the same
+`EVV_FRIEND_LIVE=1`. `live-session.cjs` coordinates raw ALSA and the same
 DOM-independent Gemini protocol used by the browser. `GEMINI_API_KEY` is passed
 at launch and removed before child processes start. Face-only startup is unchanged.
 Body tools require explicit `--body --from stand|lie`; without that, only voice

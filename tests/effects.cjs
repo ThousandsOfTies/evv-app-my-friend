@@ -48,7 +48,7 @@ test('native servo shutdown waits for cancellation then sends explicit off with 
   const active=servo.neutral();active.catch(()=>{});assert.equal(await servo.neutral(),false);
   await servo.close();await assert.rejects(active,/cancelled/);
   assert.ok(calls[0].args.includes('--ack-all'));assert.deepEqual(calls[1].args.slice(-2),['off','all']);
-  assert.ok(calls.every(call=>call.options.env.GAR_SERVO_STOP_FILE==='/run/friend/servo.stop'));
+  assert.ok(calls.every(call=>call.options.env.EVV_SERVO_STOP_FILE==='/run/friend/servo.stop'));
 });
 
 test('speech pipes Japanese text to TTS and uses ALSA only after WAV generation',async()=>{

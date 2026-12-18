@@ -17,9 +17,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ThousandsOfTies/evv-tools
-          ref: d9e48bb63c8f5b5eb0482e151e3b1c867d4fb070
+          ref: 1032a1259ed19c04f806a94214a666085245494d
           path: .ci/evv-tools
       - name: Build Linux GPIO/SPI application
         run: |
-          GAR_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/.ci/evv-tools" GAR_BUILD_DIR="$PWD/build" sh tools/build-native.sh
+          EVV_BUILD_SERVO=1 GAR_TOOLS_ROOT="$PWD/.ci/evv-tools" EVV_BUILD_DIR="$PWD/build" sh tools/build-native.sh
           file build/device-output build/gar_rotary_input build/gar-servoctl
