@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ThousandsOfTies/evv-tools
-          ref: f47c1797c51f6faa8d5086db5ea50f0b0e9ecda2
+          ref: d9e48bb63c8f5b5eb0482e151e3b1c867d4fb070
           path: .ci/evv-tools
       - name: Build Linux GPIO/SPI application
         run: |
