@@ -1,9 +1,9 @@
-# gar-my-friend
+# evv-app-my-friend
 
 GarMyFriendの共通アプリです。幾何図形で目・鼻・口・頬を描き、ノブの回転で8つの表情を切り替え、押下でまばたきします。表情の補間とアニメーションはこのアプリが処理します。
 
 実機への導入、配線、VirtualBoxとWebPanelの使い方は、機種別Productの
-[GarMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/GarMyFriend-OrangePiZero2W)を参照してください。Productがこのリポジトリとgar-toolsのコミットをサブモジュールで固定します。
+[EvvMyFriend-OrangePiZero2W](https://github.com/ThousandsOfTies/EvvMyFriend-OrangePiZero2W)を参照してください。Productがこのリポジトリとgar-toolsのコミットをサブモジュールで固定します。
 
 | 場所 | 役割 |
 | --- | --- |
@@ -30,13 +30,13 @@ Linux GPIO v2とSPIを使用します。VMでも実機でも同じアプリを�
 以下はProductルートで実行する例です。
 
 ```sh
-GAR_TOOLS_ROOT="$PWD/sources/gar-tools" \
+GAR_TOOLS_ROOT="$PWD/repos/tools" \
 GAR_BUILD_DIR="$PWD/build" \
-sh sources/gar-my-friend/tools/build-native.sh
+sh repos/app/tools/build-native.sh
 
 GAR_HARDWARE_DIR="$PWD/hardware" \
 GAR_BIN_DIR="$PWD/build" \
-node sources/gar-my-friend/application/face.cjs
+node repos/app/application/face.cjs
 ```
 
 `GAR_HARDWARE_DIR` はProductの `gpio.csv` と `spi.csv` があるディレクトリーです。
@@ -50,4 +50,4 @@ WebPanelを終了しても、このアプリのGPIO入力とSPI描画は継続�
 ## 履歴
 
 元のGarMyFriendからアプリに関係するファイルの変更履歴を引き継いでいます。
-機種別Productは `GarMyFriend-OrangePiZero2W` に改名しました。
+機種別Productは `EvvMyFriend-OrangePiZero2W` に改名しました。

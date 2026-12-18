@@ -1,4 +1,4 @@
-name: gar-my-friend
+name: evv-app-my-friend
 on:
   push:
     branches: [main]
@@ -14,10 +14,10 @@ jobs:
       - run: npm test
       - uses: actions/checkout@v7
         with:
-          repository: ThousandsOfTies/gar-tools
+          repository: ThousandsOfTies/evv-tools
           ref: f47c1797c51f6faa8d5086db5ea50f0b0e9ecda2
-          path: .ci/gar-tools
+          path: .ci/evv-tools
       - name: Build Linux GPIO/SPI application
         run: |
-          GAR_TOOLS_ROOT="$PWD/.ci/gar-tools" GAR_BUILD_DIR="$PWD/build" sh tools/build-native.sh
+          GAR_TOOLS_ROOT="$PWD/.ci/evv-tools" GAR_BUILD_DIR="$PWD/build" sh tools/build-native.sh
           file build/device-output build/gar_rotary_input
